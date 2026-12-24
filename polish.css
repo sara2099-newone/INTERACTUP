@@ -1,0 +1,29 @@
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--teal);transform-origin:0 0;transform:scaleX(0);z-index:200}
+main .card{transition:translate .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+main .card::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--teal);scale:0 1;transform-origin:left;transition:scale .3s}
+main .card:hover{translate:0 -5px;box-shadow:0 14px 30px #1f3a5f1a;border-color:#2a7f8655}main .card:hover::after{scale:1 1}
+.btn{transition:translate .2s,box-shadow .2s}.btn:hover{translate:0 -2px;box-shadow:0 8px 18px #1f3a5f33}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+header{transition:box-shadow .3s}header.lift{box-shadow:0 6px 20px #1f3a5f14}
+.phero{border-bottom:1px solid var(--line)}
+#top{position:fixed;right:16px;bottom:16px;z-index:60;width:44px;height:44px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}#top.on{opacity:1;pointer-events:auto}
+main section:not(.hero){padding:48px 0}main .hero{padding:40px 0}main .counters{padding-top:28px;padding-bottom:28px}
+footer{background:#14263f!important;border-top:4px solid var(--teal);padding:44px 0 20px!important}
+footer .f-cols{display:grid!important;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+footer .f-name{font:800 22px 'Plus Jakarta Sans',sans-serif;color:#fff;margin:0 0 8px}
+footer h3{color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0}footer li{margin:7px 0}footer a{text-decoration:none;color:#c6d3e6}footer a:hover{color:#fff;text-decoration:underline}
+footer .f-base{border-top:1px solid #ffffff22;margin-top:28px;padding-top:16px;color:#93a5bf;font-size:13px}
+@media(max-width:700px){footer .f-cols{grid-template-columns:1fr 1fr}footer .f-cols>div:first-child{grid-column:1/-1}}
+footer{padding-bottom:72px!important}
+.zoomable{cursor:zoom-in}#zoom{border:0;padding:0;background:none;max-width:92vw;max-height:92vh;margin:auto}#zoom::backdrop{background:#0b1626e6}#zoom img{display:block;max-width:92vw;max-height:90vh;border-radius:10px}#zoom button{position:fixed;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:0;cursor:pointer}
+main .card.lit{border-color:var(--teal);background:#e6f2f2}main .card.lit::after{scale:1 1}
+/* cards */
+main .card{border-radius:18px;background:radial-gradient(240px circle at var(--mx,-300px) var(--my,-300px),#2a7f861c,transparent 70%),#fff;box-shadow:0 2px 10px #1f3a5f0a;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s,translate .25s,box-shadow .25s,border-color .25s}
+main .card::before{content:"";position:absolute;right:-34px;top:-34px;width:84px;height:84px;border-radius:50%;background:#2a7f8612;transition:scale .35s}
+main .card:hover::before{scale:1.7}
+main .card h3{color:var(--navy)}
+main .card .ico,main .card .icon{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#e6f2f2;font-size:26px;margin-bottom:12px;transition:rotate .25s,scale .25s}
+main .card:hover .ico,main .card:hover .icon{rotate:-6deg;scale:1.1}
+main a.card{cursor:pointer}main .card.lit{background:#e6f2f2}
+main .card ul.pts{list-style:none;margin:12px 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}main .card ul.pts li{margin:5px 0;padding-left:18px;position:relative}main .card ul.pts li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}

@@ -1,0 +1,25 @@
+(()=>{
+const P=[['index','Home','start join goals'],['programs','Programs','initiatives speaking debate leadership cv'],['projects','Live projects','audit research internship'],['nutrients','Mind Nutrients','peer teaching'],['startup','Startup Launchpad','pitch funding founder'],['immersion','Immersion','travel summit delhi'],['quests','Quest Board','xp badges challenge'],['booth','Speak Booth','practice record stage fear topic'],['streak','Streak Arena','rewards daily'],['circles','Circle Matches','domain find group'],['gallery','Event Gallery','photos videos'],['announcements','Announcements','news events'],['committee','Core Committee','team'],['impact','Impact & Brand','sponsor stats'],['colleges','For Colleges','campus chapter'],['companies','For Companies','partner hire brand'],['contact','Contact','whatsapp email volunteer']];
+document.head.insertAdjacentHTML('beforeend',`<style>html,body{overflow-x:clip}.hb{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;border:0;border-radius:99px;padding:12px 18px;background:#1f3a5f;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}.hd{width:min(520px,92vw);border:0;border-radius:16px;padding:14px;background:#fff;color:#1f3a5f}.hd::backdrop{background:#0b1a2ecc}.hd input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:2px solid #1f3a5f;border-radius:10px}.hd a{display:block;padding:10px;color:inherit;text-decoration:none;border-bottom:1px solid #e5e7eb}.orb{text-align:center;padding:32px 16px}.orb canvas{width:100%;max-width:460px;aspect-ratio:1;cursor:pointer}.orb output{display:block;min-height:3em;font-weight:700;font-size:1.2rem}</style>`);
+document.body.insertAdjacentHTML('beforeend','<button class="hb">🔍 Find</button><dialog class="hd" aria-label="Search the site"><input placeholder="Try “stage fear” or “pitch”" aria-label="Search"><div></div></dialog>');
+const b=document.querySelector('.hb'),d=document.querySelector('.hd'),i=d.querySelector('input'),r=d.querySelector('div');
+const find=()=>{const q=i.value.toLowerCase().trim();const h=P.filter(p=>(p[1]+' '+p[2]).toLowerCase().includes(q)).slice(0,6);r.innerHTML=h.map(p=>`<a href="${p[0]}.html">${p[1]}</a>`).join('')||'<p>No match. Try “debate” or “campus”.</p>'};
+const open=()=>{i.value='';find();d.showModal()};
+b.onclick=open;i.oninput=find;d.onclick=e=>{if(e.target===d)d.close()};
+i.onkeydown=e=>{if(e.key==='Enter'){const a=r.querySelector('a');if(a)a.click()}};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();d.open||open()}});
+if((document.body.dataset.page||'index')!=='index'||!/index\.html$|\/$/.test(location.pathname))return;
+const T=['My first failure','AI and jobs','Hostel life','A leader I admire','If I ran my college','Chai vs coffee','Social media breaks','Why startups fail','My hometown','Fear','Teamwork','Money lessons','Climate action','Books vs videos','A day without phones','Dream job','Exams','Kindness','Women in tech','The best advice'];
+const s=document.querySelector('main section');if(!s)return;
+s.insertAdjacentHTML('afterend','<section class="orb"><h2>Spin the topic globe</h2><p>Drag to turn it. Tap to get a topic, then speak for 30 seconds.</p><canvas width="640" height="640" role="button" tabindex="0" aria-label="Pick a random speaking topic"></canvas><output aria-live="polite"></output><a href="booth.html">Practise in the Speak Booth</a></section>');
+const c=document.querySelector('.orb canvas'),g=c.getContext('2d'),o=document.querySelector('.orb output');
+const pts=T.map((t,k)=>{const y=1-2*(k+.5)/T.length,a=k*2.39996,q=Math.sqrt(1-y*y);return{t,x:q*Math.cos(a),y,z:q*Math.sin(a)}});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let rot=0,v=calm?0:.004,px=null,moved=0,sel='';
+const draw=()=>{g.clearRect(0,0,640,640);const C=Math.cos(rot),S=Math.sin(rot);pts.map(p=>({t:p.t,y:p.y,x:p.x*C-p.z*S,z:p.x*S+p.z*C})).sort((a,b)=>a.z-b.z).forEach(p=>{const k=(p.z+2.2)/3.2;g.globalAlpha=.25+.75*(p.z+1)/2;g.fillStyle=p.t===sel?'#d9480f':'#277c84';g.font=`700 ${30*k}px Inter,sans-serif`;g.textAlign='center';g.fillText(p.t,320+p.x*210,320+p.y*280)})};
+const loop=()=>{if(px===null)rot+=v;v+=((calm?0:.004)-v)*.03;draw();requestAnimationFrame(loop)};loop();
+const pick=()=>{sel=T[Math.random()*T.length|0];o.textContent='Your topic: '+sel;if(!calm)v=.15};
+c.style.touchAction='pan-y';c.onpointerdown=e=>{px=e.clientX;moved=0};
+c.onpointermove=e=>{if(px!==null){const m=e.clientX-px;rot-=m*.008;moved+=Math.abs(m);px=e.clientX}};
+c.onpointerup=()=>{if(moved<8)pick();px=null};c.onpointercancel=c.onpointerleave=()=>px=null;
+c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}};
+})();
